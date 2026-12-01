@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Convocatorias IA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark"
+     style="background-color:#1f4e79;">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="{{ url_for('convocatorias') }}">
+          Convocatorias IA
+        </a>
+
+        <div class="navbar-nav">
+
+           <a class="nav-link" href="/convocatorias">
+               Inicio
+           </a>
+            <a class="nav-link" href="/organismos">
+                Organismos
+            </a>
+
+            <a class="nav-link" href="/resultados">
+                Resultados
+            </a>
+
+            <a class="nav-link" href="/enlaces">
+                Enlaces
+            </a>
+
+            <a class="nav-link active" href="/convocatorias">
+                Convocatorias
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+
+    <h1>
+        Convocatorias detectadas
+    </h1>
+
+    <p class="text-muted">
+        Convocatorias consolidadas obtenidas a partir del análisis de organismos financiadores.
+    </p>
+
+<div class="row text-center mt-4 mb-4">
+
+    <div class="col">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h3 class="text-primary">{{ organismos|default(114) }}</h3>
+                <small>Organismos</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h3 class="text-success">{{ enlaces|default(642) }}</h3>
+                <small>Enlaces</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h3 class="text-danger">{{ convocatorias|length }}</h3>
+                <small>Convocatorias</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <h3 class="text-warning">18</h3>
+                <small>Áreas</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-secondary">
+            <div class="card-body">
+                <h3 class="text-secondary">31</h3>
+                <small>Países</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mb-3">
+
+    <div class="col-md-5">
+        <input
+            type="text"
+            id="buscarConvocatoria"
+            class="form-control"
+            placeholder="🔍 Buscar convocatoria, organismo, área..."
+            onkeyup="filtrarTabla()">
+    </div>
+
+</div>
+
+<div class="row mb-3 align-items-center">
+
+    <div class="col-md-6">
+
+        <a href="#"
+           data-bs-toggle="modal"
+           data-bs-target="#modalEstados">
+
+            <i class="bi bi-info-circle"></i>
+
+            ¿Qué significan los estados?
+
+        </a>
+
+    </div>
+
+    <div class="col-md-6 text-end">
+
+        <button
+            class="btn btn-success btn-sm"
+            onclick="exportarExcelFiltrado()">
+
+            📊 Excel
+
+        </button>
+
+        <button
+            class="btn btn-danger btn-sm"
+            onclick="exportarPDFFiltrado()">
+
+            📄 PDF
+
+        </button>
+
+    </div>
+
+</div>
+
+    <div class="col-md-6">
+
+        <a href="#"
+           data-bs-toggle="modal"
+           data-bs-target="#modalEstados"
+           class="text-decoration-none">
+
+            <i class="bi bi-info-circle"></i>
+            ¿Qué significan los estados?
+
+        </a>
+
+    </div>
+
+</div>
+    <table id="tablaConvocatorias" class="table table-bordered table-striped bg-white mt-4">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th onclick="ordenarTabla(0)" style="cursor:pointer;">Organismo ▲▼</th>
+		<th onclick="ordenarTabla(1)" style="cursor:pointer;">Título ▲▼</th>
+		<th onclick="ordenarTabla(2)" style="cursor:pointer;">Área ▲▼</th>
+		<th onclick="ordenarTabla(3)" style="cursor:pointer;">Estado ▲▼</th>
+		<th onclick="ordenarTabla(4)" style="cursor:pointer;">Fecha detectada ▲▼</th>
+		<th onclick="ordenarTabla(5)" style="cursor:pointer;">Inicio ▲▼</th>
+		<th onclick="ordenarTabla(6)" style="cursor:pointer;">Cierre ▲▼</th>
+		<th>Enlace</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for c in convocatorias %}
+
+            <tr>
+
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>
+
+{% if c[3] == "Activa" %}
+
+<span class="badge bg-success">
+    Activa
+</span>
+
+{% elif c[3] == "Revisar" %}
+
+<span class="badge bg-warning text-dark">
+    Revisar
+</span>
+
+{% elif c[3] == "Cerrada" %}
+
+<span class="badge bg-danger">
+    Cerrada
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+    {{ c[3] }}
+</span>
+
+{% endif %}
+
+</td>
+                <td>{{ c[5] }}</td>
+                <td>{{ c[6] or "Verificar convocatoria" }}</td>
+                <td>{{ c[7] or "Verificar convocatoria" }}</td>
+                
+                <td>
+                    <a href="{{ c[4] }}" target="_blank">
+                        Abrir
+                    </a>
+                </td>
+
+                
+            </tr>
+
+        {% endfor %}
+
+<script>
+
+let diccionario = {};
+
+fetch("/diccionario")
+    .then(response => response.json())
+    .then(data => {
+        diccionario = data;
+        console.log("Diccionario cargado:", diccionario);
+    })
+    .catch(error => {
+        console.error("Error cargando diccionario:", error);
+    });
+
+function filtrarTabla() {
+
+    let input = document.getElementById("buscarConvocatoria");
+    let termino = input.value.trim().toLowerCase();
+
+    let filtros = [termino];
+
+    // Si el término existe en el diccionario,
+    // agregamos todos sus sinónimos.
+    if (diccionario[termino]) {
+        filtros = filtros.concat(diccionario[termino]);
+    }
+
+    let tabla = document.getElementById("tablaConvocatorias");
+    let filas = tabla.getElementsByTagName("tr");
+
+    for (let i = 1; i < filas.length; i++) {
+
+        let texto = (filas[i].textContent || filas[i].innerText).toLowerCase();
+
+        let mostrar = false;
+
+        for (let j = 0; j < filtros.length; j++) {
+
+            if (texto.indexOf(filtros[j].toLowerCase()) > -1) {
+                mostrar = true;
+                break;
+            }
+
+        }
+
+        filas[i].style.display = mostrar ? "" : "none";
+    }
+
+}
+function ordenarTabla(columna){
+
+    let tabla = document.getElementById("tablaConvocatorias");
+
+    let tbody = tabla.tBodies[0];
+
+    let filas = Array.from(tbody.rows);
+
+    filas.sort(function(a,b){
+
+        let x = a.cells[columna].innerText.trim().toLowerCase();
+
+        let y = b.cells[columna].innerText.trim().toLowerCase();
+
+        if(x<y) return sentidoAscendente ? -1 : 1;
+        if(x>y) return sentidoAscendente ? 1 : -1;
+
+        return 0;
+
+    });
+
+    filas.forEach(f=>tbody.appendChild(f));
+
+    sentidoAscendente=!sentidoAscendente;
+
+}
+
+function exportarExcelFiltrado() {
+
+    let tabla = document.getElementById("tablaConvocatorias");
+
+    let filas = tabla.querySelectorAll("tbody tr");
+
+    let datos = [];
+
+    // Encabezados
+    let encabezados = [];
+
+    tabla.querySelectorAll("thead th").forEach(function(th){
+
+        encabezados.push(
+            th.innerText.replace("▲▼","").trim()
+        );
+
+    });
+
+    datos.push(encabezados);
+
+    // Guardaremos también los enlaces
+    let enlaces = [];
+
+    filas.forEach(function(fila){
+
+        if(fila.style.display !== "none"){
+
+            let td = fila.querySelectorAll("td");
+
+            let registro = [];
+
+            // Columnas 0 a 6
+            for(let i=0; i<7; i++){
+
+                registro.push(
+                    td[i].innerText.replace(/\n/g," ").trim()
+                );
+
+            }
+
+            // Última columna
+            registro.push("Abrir");
+
+            datos.push(registro);
+
+            enlaces.push(
+                td[7].querySelector("a").href
+            );
+
+        }
+
+    });
+
+    // Crear libro
+    let libro = XLSX.utils.book_new();
+
+    let hoja = XLSX.utils.aoa_to_sheet(datos);
+
+
+// Ajustar automáticamente el ancho de las columnas
+hoja["!cols"] = [
+    { wch: 30 },   // Organismo
+    { wch: 70 },   // Título
+    { wch: 20 },   // Área
+    { wch: 12 },   // Estado
+    { wch: 18 },   // Fecha detectada
+    { wch: 15 },   // Inicio
+    { wch: 15 },   // Cierre
+    { wch: 10 }    // Abrir
+];
+
+
+    // Agregar hipervínculos
+    for(let i=0; i<enlaces.length; i++){
+
+        let celda = "H" + (i+2);
+
+        if(hoja[celda]){
+
+            hoja[celda].l = {
+                Target: enlaces[i]
+            };
+
+            hoja[celda].s = {
+                font:{
+                    color:{rgb:"0000FF"},
+                    underline:true
+                }
+            };
+
+        }
+
+    }
+
+    XLSX.utils.book_append_sheet(
+        libro,
+        hoja,
+        "Convocatorias"
+    );
+
+    let criterio =
+        document.getElementById(
+            "buscarConvocatoria"
+        ).value.trim();
+
+    if(criterio===""){
+
+        criterio="todas";
+
+    }
+
+    criterio = criterio
+        .replace(/\s+/g,"_")
+        .replace(/[^\w\-]/g,"");
+
+    XLSX.writeFile(
+        libro,
+        "convocatorias_"+criterio+".xlsx"
+    );
+
+}
+async function exportarPDFFiltrado() {
+
+    const { jsPDF } = window.jspdf;
+
+    // Crear documento PDF
+    let pdf = new jsPDF("l", "mm", "a4");
+
+    // Obtener criterio de búsqueda
+    let criterio = document
+        .getElementById("buscarConvocatoria")
+        .value
+        .trim();
+
+    if (criterio === "") {
+        criterio = "Todas las convocatorias";
+    }
+
+    // Encabezados de la tabla
+    let encabezados = [];
+
+    document.querySelectorAll("#tablaConvocatorias thead th").forEach(function (th) {
+
+        encabezados.push(
+            th.innerText.replace("▲▼", "").trim()
+        );
+
+    });
+
+    // Datos visibles de la tabla
+   let datos = [];
+
+document.querySelectorAll("#tablaConvocatorias tbody tr").forEach(function(fila){
+
+    if(fila.style.display!="none"){
+
+        let td = fila.querySelectorAll("td");
+
+        datos.push([
+            td[0].innerText.trim(),
+            td[1].innerText.trim(),
+            td[2].innerText.trim(),
+            td[3].innerText.trim(),
+            td[4].innerText.trim(),
+            td[5].innerText.trim(),
+            td[6].innerText.trim(),
+            {
+                content: "",
+                url: td[7].querySelector("a").href
+            }
+        ]);
+
+    }
+
+});
+
+    // Cantidad de registros exportados
+    let cantidad = datos.length;
+
+    // Título
+    pdf.setFontSize(18);
+    pdf.text(
+        "Radar Inteligente de Convocatorias Científicas",
+        14,
+        15
+    );
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Búsqueda: " + criterio,
+        14,
+        24
+    );
+
+    pdf.text(
+        "Fecha: " + new Date().toLocaleString(),
+        14,
+        31
+    );
+
+    pdf.text(
+        "Convocatorias exportadas: " + cantidad,
+        14,
+        38
+    );
+
+    // Tabla
+    pdf.autoTable({
+
+        head: [encabezados],
+
+        body: datos,
+
+        startY: 45,
+
+        styles: {
+            fontSize: 8
+        },
+
+        headStyles: {
+            fillColor: [30, 70, 120],
+            textColor: 255
+        },
+
+
+
+didDrawCell: function(data){
+
+    if(data.column.index === 7 && data.cell.raw.url){
+
+        pdf.setTextColor(0,0,255);
+
+        pdf.textWithLink(
+            "Abrir",
+            data.cell.x + 2,
+            data.cell.y + 5,
+            {
+                url: data.cell.raw.url
+            }
+        );
+pdf.setTextColor(0, 0, 0);
+
+    }
+
+},
+
+
+        didDrawPage: function () {
+
+            let pagina = pdf.internal.getNumberOfPages();
+
+            let ancho = pdf.internal.pageSize.getWidth();
+
+            let alto = pdf.internal.pageSize.getHeight();
+
+            pdf.setFontSize(9);
+
+            pdf.setTextColor(120);
+
+            pdf.text(
+                "Página " + pagina,
+                ancho - 30,
+                alto - 8
+            );
+
+        }
+
+    });
+
+    // Nombre del archivo
+    let nombre = criterio
+        .replace(/\s+/g, "_")
+        .replace(/[^\w\-]/g, "");
+
+    pdf.save(
+        "convocatorias_" + nombre + ".pdf"
+    );
+
+}
+</script>
+  </tbody>
+
+    </table>
+
+</div>
+
+<footer class="text-center text-muted mt-5 mb-3">
+
+    Sistema de monitoreo de convocatorias científicas
+
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="modal fade" id="modalEstados" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+
+                <h5 class="modal-title">
+                    Estados de las convocatorias
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <table class="table table-bordered">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Estado</th>
+                            <th>Descripción</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><span class="badge bg-success">Activa</span></td>
+                            <td>La convocatoria se encuentra abierta y acepta postulaciones.</td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">Revisar</span></td>
+                            <td>La convocatoria fue detectada, pero requiere verificar manualmente las fechas o condiciones.</td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="badge bg-secondary">Histórica</span></td>
+                            <td>La convocatoria ya finalizó y se conserva como antecedente.</td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="badge bg-info text-dark">Permanente</span></td>
+                            <td>La convocatoria permanece abierta durante todo el año o no posee fecha de cierre.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

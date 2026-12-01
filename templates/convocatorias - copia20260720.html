@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Convocatorias
+    </title>
+<h1>
+    Convocatorias detectadas
+</h1>
+
+<a href="/exportar_excel"
+   class="btn btn-success mb-3">
+   Exportar Excel
+</a>
+<a href="/exportar_pdf"
+   class="btn btn-danger mb-3">
+   📄 Exportar PDF
+</a>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark"
+     style="background-color:#1f4e79;">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Convocatorias IA
+        </a>
+
+        <div class="navbar-nav">
+
+            <a class="nav-link" href="/">
+                Inicio
+            </a>
+
+            <a class="nav-link" href="/organismos">
+                Organismos
+            </a>
+
+            <a class="nav-link" href="/resultados">
+                Resultados
+            </a>
+
+            <a class="nav-link" href="/enlaces">
+                Enlaces
+            </a>
+
+            <a class="nav-link active" href="/convocatorias">
+                Convocatorias
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+
+    <h1>
+        Convocatorias detectadas
+    </h1>
+
+    <p class="text-muted">
+        Convocatorias consolidadas obtenidas a partir del análisis de organismos financiadores.
+    </p>
+
+<div class="row text-center mt-4 mb-4">
+
+    <div class="col">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h3 class="text-primary">{{ organismos|default(114) }}</h3>
+                <small>Organismos</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h3 class="text-success">{{ enlaces|default(642) }}</h3>
+                <small>Enlaces</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h3 class="text-danger">{{ convocatorias|length }}</h3>
+                <small>Convocatorias</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <h3 class="text-warning">18</h3>
+                <small>Áreas</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm border-secondary">
+            <div class="card-body">
+                <h3 class="text-secondary">31</h3>
+                <small>Países</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mb-3">
+
+    <div class="col-md-6">
+
+        <input
+            type="text"
+            id="buscarConvocatoria"
+            class="form-control"
+            placeholder="🔍 Buscar convocatoria, organismo, área..."
+
+            onkeyup="filtrarTabla()">
+
+    </div>
+
+</div>
+    <table id="tablaConvocatorias" class="table table-bordered table-striped bg-white mt-4">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th>Organismo</th>
+                <th>Título</th>
+                <th>Área</th>
+                <th>Estado</th>
+                <th>Fecha detectada</th>
+                <th>Inicio</th>
+                <th>Cierre</th>
+                <th>Enlace</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for c in convocatorias %}
+
+            <tr>
+
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>
+
+{% if c[3] == "Activa" %}
+
+<span class="badge bg-success">
+    Activa
+</span>
+
+{% elif c[3] == "Revisar" %}
+
+<span class="badge bg-warning text-dark">
+    Revisar
+</span>
+
+{% elif c[3] == "Cerrada" %}
+
+<span class="badge bg-danger">
+    Cerrada
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+    {{ c[3] }}
+</span>
+
+{% endif %}
+
+</td>
+                <td>{{ c[5] }}</td>
+                <td>{{ c[6] or "Verificar convocatoria" }}</td>
+                <td>{{ c[7] or "Verificar convocatoria" }}</td>
+                
+                <td>
+                    <a href="{{ c[4] }}" target="_blank">
+                        Abrir
+                    </a>
+                </td>
+
+                
+            </tr>
+
+        {% endfor %}
+
+<script>
+
+function filtrarTabla() {
+
+    let input = document.getElementById("buscarConvocatoria");
+
+    let filtro = input.value.toUpperCase();
+
+    let tabla = document.getElementById("tablaConvocatorias");
+
+    let filas = tabla.getElementsByTagName("tr");
+
+    for (let i = 1; i < filas.length; i++) {
+
+        let texto = filas[i].textContent || filas[i].innerText;
+
+        if (texto.toUpperCase().indexOf(filtro) > -1) {
+
+            filas[i].style.display = "";
+
+        } else {
+
+            filas[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>      
+  </tbody>
+
+    </table>
+
+</div>
+
+<footer class="text-center text-muted mt-5 mb-3">
+
+    Sistema de monitoreo de convocatorias científicas
+
+</footer>
+
+</body>
+</html>

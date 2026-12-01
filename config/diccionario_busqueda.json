@@ -1,0 +1,283 @@
+{
+  "agua": [
+    "water",
+    "hydrology",
+    "hydrologic",
+    "watershed",
+    "river",
+    "lake",
+    "aquifer",
+    "irrigation",
+    "freshwater",
+    "groundwater",
+    "surface water",
+    "hydrogeology",
+    "river basin",
+    "water governance",
+    "water policy",
+    "integrated water resources management",
+    "IWRM"
+  ],
+
+  "recursos hídricos": [
+    "water resources",
+    "water management",
+    "hydrology",
+    "water security",
+    "basin",
+    "watershed",
+    "hydroinformatics",
+    "water supply",
+    "water quality",
+    "drinking water",
+    "sanitation"
+  ],
+
+  "glaciares": [
+    "glacier",
+    "glaciers",
+    "glaciology",
+    "ice sheet",
+    "cryosphere"
+  ],
+
+  "glaciologia": [
+    "glaciology",
+    "glacier",
+    "cryosphere",
+    "snow",
+    "ice",
+    "glacier monitoring",
+    "ice core",
+    "snow hydrology",
+    "mountain glaciers"
+  ],
+
+  "permafrost": [
+    "permafrost",
+    "frozen ground",
+    "cryosphere",
+    "polar",
+    "active layer",
+    "frozen soils",
+    "periglacial"
+  ],
+
+  "hielo": [
+    "ice",
+    "glacier",
+    "glaciology",
+    "cryosphere",
+    "snow"
+  ],
+
+  "geología": [
+     "geology",
+    "geoscience",
+    "earth science",
+    "tectonics",
+    "petrology",
+    "sedimentology",
+    "stratigraphy",
+    "geomorphology",
+    "mineralogy",
+    "volcanology"
+  ],
+
+  "geografía": [
+    "geography",
+    "geomatics",
+    "gis",
+    "remote sensing",
+    "spatial analysis",
+    "cartography",
+    "spatial data",
+    "geospatial",
+    "geographic information systems"
+  ],
+
+  "medio ambiente": [
+    "environment",
+    "environmental",
+    "ecology",
+    "ecosystem",
+    "conservation",
+    "climate",
+    "biodiversity",
+    "sustainability",
+    "environmental science",
+    "environmental management",
+    "ecosystem services",
+    "nature-based solutions",
+    "NBS"
+  ],
+
+  "desertificación": [
+    "desertification",
+    "drylands",
+    "arid lands",
+    "land degradation",
+    "soil degradation",
+    "dryland restoration",
+    "land restoration"
+  ],
+
+  "cambio climático": [
+  "climate change",
+  "global warming",
+  "adaptation",
+  "mitigation",
+  "climate resilience",
+  "carbon",
+  "net zero",
+  "greenhouse gas",
+  "GHG",
+  "decarbonization",
+  "climate adaptation",
+  "climate mitigation"
+  ],
+
+  "arquitectura": [
+    "architecture",
+    "urban planning",
+    "built environment",
+    "housing",
+    "construction"
+  ],
+
+  "urbanismo": [
+    "urban",
+    "cities",
+    "urban planning",
+    "urban development",
+    "smart cities"
+  ],
+
+  "patrimonio": [
+    "heritage",
+    "cultural heritage",
+    "historic preservation"
+  ],
+
+  "historia": [
+    "history",
+    "historical",
+    "heritage",
+    "humanities"
+  ],
+
+  "ciencias humanas": [
+    "humanities",
+    "social sciences",
+    "history",
+    "anthropology",
+    "archaeology",
+    "philosophy"
+  ],
+
+  "arqueología": [
+    "archaeology",
+    "archaeological",
+    "heritage"
+  ],
+
+  "viticultura": [
+    "viticulture",
+    "grape",
+    "vine",
+    "vineyard"
+  ],
+
+  "vitivinicultura": [
+    "wine",
+    "viticulture",
+    "oenology",
+    "grape",
+    "vineyard"
+  ],
+
+  "enología": [
+    "oenology",
+    "wine",
+    "winemaking",
+    "viticulture"
+  ],
+
+  "agricultura": [
+    "agriculture",
+    "farming",
+    "crop",
+    "agronomy",
+    "agricultural"
+  ],
+
+  "biología agrícola": [
+    "agricultural biology",
+    "crop science",
+    "plant science",
+    "agriculture"
+  ],
+
+  "agronomía": [
+    "agronomy",
+    "crop science",
+    "plant science",
+    "agriculture"
+  ],
+
+  "botánica": [
+    "botany",
+    "plant science",
+    "flora"
+  ],
+
+  "palinología": [
+    "palynology",
+    "pollen",
+    "paleoecology"
+  ],
+
+  "dendrocronología": [
+    "dendrochronology",
+    "tree rings",
+    "tree ring"
+  ],
+
+  "ecología": [
+    "ecology",
+    "ecosystem",
+    "biodiversity",
+    "conservation"
+  ],
+
+  "biodiversidad": [
+    "biodiversity",
+    "species",
+    "ecosystem",
+    "conservation"
+  ],
+
+  "cáncer": [
+    "cancer",
+    "oncology",
+    "tumor",
+    "neoplasm"
+  ],
+
+  "neurociencias": [
+    "neuroscience",
+    "brain",
+    "neural",
+    "cognition",
+    "neurology"
+  ],
+
+  "inteligencia artificial": [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "large language model",
+    "llm",
+    "generative ai"
+  ]
+}

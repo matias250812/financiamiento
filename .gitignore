@@ -1,0 +1,17 @@
+# Entorno virtual y caché de Python
+venv/
+__pycache__/
+*.pyc
+
+# Variables de entorno / secretos
+.env
+
+# Datos y archivos generados (viven sólo en el servidor)
+*.db
+convocatorias.xlsx
+convocatorias.pdf
+
+# Documentos internos y copias de trabajo
+app - copia20260706.py
+sistema explicado.odt
+Resumen ejecutivo/
