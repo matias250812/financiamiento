@@ -34,11 +34,17 @@ El repositorio es https://github.com/matias250812/financiamiento (público).
 > Mantené **abierta** una sesión SSH durante todo este paso. Si algo sale mal,
 > desde esa sesión podés corregirlo.
 
-### 0.1 Cambiar la contraseña
+### 0.1 Cambiar la contraseña, actualizar y poner la hora local
 
 ```bash
 passwd
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y zstd                               # lo usa el instalador de Ollama
+sudo timedatectl set-timezone America/Argentina/Mendoza   # los timers usan la hora local
 ```
+
+Si existe `/var/run/reboot-required`, reiniciá al terminar la instalación
+(`sudo reboot`) y comprobá que todos los servicios arranquen solos.
 
 ### 0.2 Ingreso por SSH sólo con clave
 
@@ -54,6 +60,9 @@ ssh cchavarria@172.16.15.39      # tiene que entrar SIN pedir contraseña
 
 ```bash
 cd ~ && git clone https://github.com/matias250812/financiamiento.git radar-tmp      # sólo para tener los archivos de deploy/
+# Red de seguridad: si en 3 minutos no se cancela, se deshace el cambio.
+sudo systemd-run --unit=revertir-ssh --on-active=180 \
+  sh -c "rm -f /etc/ssh/sshd_config.d/00-radar-ssh.conf && systemctl restart ssh"
 sudo cp ~/radar-tmp/deploy/00-radar-ssh.conf /etc/ssh/sshd_config.d/
 sudo sshd -t                                  # no debe mostrar errores
 sudo systemctl restart ssh
@@ -62,7 +71,14 @@ sudo sshd -T | grep -Ei 'passwordauthentication|permitrootlogin|kbdinteractive'
 
 Debe mostrar `passwordauthentication no`, `permitrootlogin no` y
 `kbdinteractiveauthentication no`. Desde **otra** terminal, probá
-`ssh cchavarria@172.16.15.39` antes de cerrar la sesión original.
+`ssh cchavarria@172.16.15.39`. Si entra con la clave, cancelá la reversión:
+
+```bash
+sudo systemctl stop revertir-ssh.timer
+```
+
+> En la red del CCT las conexiones llegan a la VM desde el gateway
+> `172.16.15.5`, que está dentro de 172.16.0.0/16.
 
 ### 0.3 Firewall (ufw)
 
