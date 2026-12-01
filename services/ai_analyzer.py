@@ -32,18 +32,28 @@ def analizar_convocatoria(texto):
     {texto}
     """
 
-    response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "qwen2.5:1.5b",
-            "prompt": prompt,
-            "stream": False
-        }
-    )
+    try:
 
-    resultado = response.json()
+        response = requests.post(
+            "http://localhost:11434/api/generate",
+            json={
+                "model": "qwen2.5:1.5b",
+                "prompt": prompt,
+                "stream": False
+            },
+            # Sin timeout, si Ollama se cuelga el proceso espera para siempre.
+            timeout=300
+        )
 
-    texto_respuesta = resultado["response"]
+        resultado = response.json()
+
+        texto_respuesta = resultado["response"]
+
+    except Exception as e:
+
+        print("ERROR OLLAMA:", e)
+
+        texto_respuesta = f"ERROR al consultar Ollama: {e}"
 
     texto_respuesta = texto_respuesta.replace("```json", "")
     texto_respuesta = texto_respuesta.replace("```", "")

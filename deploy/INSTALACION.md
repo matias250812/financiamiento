@@ -272,10 +272,10 @@ sudo ufw status
 
 ## Observaciones sobre la aplicación
 
-- **La página de inicio (`/`) ejecuta una captura con IA cada vez que alguien
-  la abre:** lee los RSS y llama a Ollama por cada entrada. Puede tardar
-  minutos y escribe en la base. Por eso los tiempos de espera son de 900 s.
-  Conviene pasar esa tarea a un proceso programado.
+- **La página de inicio (`/`) sólo lee de la base.** El análisis con IA de las
+  noticias RSS lo hace `capturar_rss.py`, primer paso de `radar-captura`, y
+  saltea lo que ya está analizado. Para correrlo a mano:
+  `cd /opt/radar/app && sudo -u radar /opt/radar/venv/bin/python capturar_rss.py`
 - **La aplicación no tiene inicio de sesión.** El acceso se limita a la red
   172.16.0.0/16 (nginx y ufw).
 - **La base y las exportaciones (`convocatorias.xlsx` y `.pdf`) se guardan en

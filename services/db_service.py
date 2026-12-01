@@ -1,6 +1,26 @@
 import sqlite3
 
 
+def existe_convocatoria(titulo):
+
+    # Permite saltear el análisis con IA de lo que ya está guardado.
+
+    conn = sqlite3.connect("convocatorias.db")
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT 1 FROM convocatorias WHERE titulo = ? LIMIT 1",
+        (titulo,)
+    )
+
+    existe = cursor.fetchone() is not None
+
+    conn.close()
+
+    return existe
+
+
 def guardar_convocatoria(c):
 
     conn = sqlite3.connect("convocatorias.db")

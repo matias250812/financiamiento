@@ -304,6 +304,41 @@ def guardar_convocatoria(
         print("Convocatoria duplicada.")
 
     conn.close()
+def obtener_analisis_ia(limite=100):
+
+    # Noticias RSS/web analizadas por la IA (tabla "convocatorias"),
+    # para la página de inicio.
+
+    conn = sqlite3.connect("convocatorias.db")
+
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+
+    SELECT
+        titulo,
+        fecha,
+        es_convocatoria,
+        organismo,
+        area,
+        link,
+        resumen
+
+    FROM convocatorias
+
+    ORDER BY id DESC
+
+    LIMIT ?
+
+    """, (limite,))
+
+    resultados = [dict(fila) for fila in cursor.fetchall()]
+
+    conn.close()
+
+    return resultados
 def obtener_convocatorias():
 
     conn = sqlite3.connect("convocatorias.db")

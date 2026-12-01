@@ -1,7 +1,6 @@
 from flask import send_file
 from openpyxl import Workbook
 from flask import Flask, render_template
-from services.rss_reader import get_rss_entries
 from config.diccionario import expandir_busqueda
 from flask import jsonify
 from config.diccionario import DICCIONARIO
@@ -12,7 +11,8 @@ from database import (
     init_db,
     obtener_resultados,
     obtener_enlaces,
-    obtener_convocatorias
+    obtener_convocatorias,
+    obtener_analisis_ia
 )
 from sources.organismos import ORGANISMOS
 from reportlab.platypus import (
@@ -40,7 +40,9 @@ init_db()
 @app.route("/")
 def home():
 
-    convocatorias = get_rss_entries()
+    # Sólo lee lo ya analizado. El análisis con IA lo hace
+    # capturar_rss.py (timer diario), no la petición web.
+    convocatorias = obtener_analisis_ia()
 
     total_organismos = len(ORGANISMOS)
 

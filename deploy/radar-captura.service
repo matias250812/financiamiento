@@ -1,11 +1,12 @@
 # /etc/systemd/system/radar-captura.service
-# Captura diaria: 1) recolecta enlaces de los organismos,
-#                 2) procesa cada enlace y guarda las convocatorias.
+# Captura diaria: 1) analiza con IA las noticias RSS nuevas (página de inicio),
+#                 2) recolecta enlaces de los organismos,
+#                 3) procesa cada enlace y guarda las convocatorias.
 # La dispara radar-captura.timer.
 [Unit]
 Description=Radar - captura diaria de convocatorias
-After=network-online.target
-Wants=network-online.target
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
 
 [Service]
 Type=oneshot
@@ -13,6 +14,8 @@ User=radar
 Group=radar
 WorkingDirectory=/opt/radar/app
 Environment=PYTHONUNBUFFERED=1
+# El "-" hace que, si falla el análisis RSS, igual sigan los pasos siguientes.
+ExecStart=-/opt/radar/venv/bin/python capturar_rss.py
 ExecStart=/opt/radar/venv/bin/python sources/analizar_organismos.py
 ExecStart=/opt/radar/venv/bin/python procesar_enlaces.py
 # Procesa todos los enlaces (más de 1000, hasta 20 s cada uno).

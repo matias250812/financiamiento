@@ -13,12 +13,12 @@ Group=radar
 # ejecutarlo desde la carpeta del código.
 WorkingDirectory=/opt/radar/app
 Environment=PYTHONUNBUFFERED=1
-# --timeout alto: la página "/" llama a Ollama por cada entrada RSS y
-# puede tardar varios minutos.
+# Ninguna página llama a la IA (eso lo hace radar-captura), así que
+# alcanza con un timeout normal.
 ExecStart=/opt/radar/venv/bin/gunicorn \
     --workers 2 \
     --bind 127.0.0.1:8000 \
-    --timeout 900 \
+    --timeout 120 \
     --access-logfile - \
     app:app
 Restart=on-failure
