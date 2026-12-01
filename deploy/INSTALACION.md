@@ -25,8 +25,7 @@ Timers systemd:  02:30 respaldo de la base -> /var/backups/radar (30 días)
 | Respaldos | `/var/backups/radar` |
 | Logs | `journalctl -u radar`, `-u radar-captura`, `-u radar-backup`; `/var/log/nginx/radar.*.log` |
 
-En esta guía, `URL_DEL_REPO` es la dirección del repositorio de GitHub (por
-ejemplo `https://github.com/USUARIO/REPO.git`).
+El repositorio es https://github.com/matias250812/financiamiento (público).
 
 ---
 
@@ -54,7 +53,7 @@ ssh cchavarria@172.16.15.39      # tiene que entrar SIN pedir contraseña
 **En la VM**, sólo cuando ya hayas comprobado que entrás con la clave:
 
 ```bash
-cd ~ && git clone URL_DEL_REPO radar-tmp      # sólo para tener los archivos de deploy/
+cd ~ && git clone https://github.com/matias250812/financiamiento.git radar-tmp      # sólo para tener los archivos de deploy/
 sudo cp ~/radar-tmp/deploy/00-radar-ssh.conf /etc/ssh/sshd_config.d/
 sudo sshd -t                                  # no debe mostrar errores
 sudo systemctl restart ssh
@@ -95,7 +94,7 @@ sudo apt install -y git      # si no estuviera instalado
 **Si el repositorio es público:**
 
 ```bash
-sudo -u radar git clone URL_DEL_REPO /opt/radar/app
+sudo -u radar git clone https://github.com/matias250812/financiamiento.git /opt/radar/app
 ```
 
 **Si el repositorio es privado**, usá una *deploy key* de sólo lectura:
@@ -110,7 +109,7 @@ Copiá esa línea en GitHub: repositorio → *Settings* → *Deploy keys* → *A
 deploy key*, **sin** tildar "Allow write access". Después:
 
 ```bash
-sudo -u radar git clone git@github.com:USUARIO/REPO.git /opt/radar/app
+sudo -u radar git clone git@github.com:matias250812/financiamiento.git /opt/radar/app
 # La primera vez pregunta por la huella de github.com: responder "yes".
 ```
 
