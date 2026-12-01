@@ -1,0 +1,12 @@
+# /etc/systemd/system/radar-captura.timer
+[Unit]
+Description=Radar - ejecutar la captura todos los días a las 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+RandomizedDelaySec=10min
+# Si la VM estaba apagada a esa hora, la corre al arrancar.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

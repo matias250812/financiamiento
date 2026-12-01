@@ -1,0 +1,10 @@
+# /etc/systemd/system/radar-backup.timer
+[Unit]
+Description=Radar - respaldo diario de la base a las 02:30 (antes de la captura)
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

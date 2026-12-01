@@ -1,0 +1,36 @@
+# /etc/systemd/system/radar.service
+# Aplicación web (Flask) servida por Gunicorn, sólo en 127.0.0.1:8000.
+[Unit]
+Description=Radar Inteligente de Financiamiento (Gunicorn)
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+
+[Service]
+Type=simple
+User=radar
+Group=radar
+# El código usa rutas relativas (convocatorias.db, config/...): hay que
+# ejecutarlo desde la carpeta del código.
+WorkingDirectory=/opt/radar/app
+Environment=PYTHONUNBUFFERED=1
+# --timeout alto: la página "/" llama a Ollama por cada entrada RSS y
+# puede tardar varios minutos.
+ExecStart=/opt/radar/venv/bin/gunicorn \
+    --workers 2 \
+    --bind 127.0.0.1:8000 \
+    --timeout 900 \
+    --access-logfile - \
+    app:app
+Restart=on-failure
+RestartSec=5
+
+# Endurecimiento
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# La base y los Excel/PDF exportados se escriben en la carpeta del código.
+ReadWritePaths=/opt/radar/app
+
+[Install]
+WantedBy=multi-user.target

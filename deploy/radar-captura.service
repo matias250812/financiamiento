@@ -1,0 +1,26 @@
+# /etc/systemd/system/radar-captura.service
+# Captura diaria: 1) recolecta enlaces de los organismos,
+#                 2) procesa cada enlace y guarda las convocatorias.
+# La dispara radar-captura.timer.
+[Unit]
+Description=Radar - captura diaria de convocatorias
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=radar
+Group=radar
+WorkingDirectory=/opt/radar/app
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/radar/venv/bin/python sources/analizar_organismos.py
+ExecStart=/opt/radar/venv/bin/python procesar_enlaces.py
+# Procesa todos los enlaces (más de 1000, hasta 20 s cada uno).
+TimeoutStartSec=8h
+Nice=10
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/radar/app
